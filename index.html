@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" 
+    integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" 
+    crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/ad11030f7d.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="index.css">
+    <title>Document</title>  
+</head>
+<body>
+    <diV class="main-cont">
+
+        <h1 style="text-shadow: 4px 4px 4px rgba(39,38,38,0.468);letter-spacing: 5px;">TODO APPLICATON</h1>
+
+        <br> <br>
+
+        <input id="userIn" style="border:none"  placeholder="please enter your task...." type="text" class="form-control shadow w-75">
+
+        <br>
+
+        <button onClick="onAddTodo()" class="btn shadow">ADD</button>
+
+        <br>
+        <br>
+        <p id="errorMsg" class="text-danger"></p>
+
+        <div class=" w-75">
+            <h3 style="text-shadow:4px 4px 4px rgba(39,38,38,0.468);" class="">List Your Task</h3>
+
+            <br>
+            <!-- Here we are going to add todo list -->
+            <ul id="root"  class="p-2 "></ul>
+            <!-- Here we are going to add to do list -->
+
+        </div>
+        <br><br>
+
+        <button onClick="onSaveTodoList()" class="btn shadow">SAVE</button>       
+
+    </diV>
+      
+      <script src="index.js"></script>
+</body>
+</html>
