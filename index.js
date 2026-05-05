@@ -48,11 +48,21 @@ function onStatusChange(checkBoxId,titleId){
 console.log(todoList);
 }
 
-function  onDeleteTodo(todoId){
-    let myTodo=document.getElementById(todoId);
-    console.log(myTodo);
-     rootEl.removeChild(myTodo);
+function onDeleteTodo(todoId){
+    let myTodo = document.getElementById(todoId);
+    rootEl.removeChild(myTodo);
+    let deleteId = todoId.slice(4);
+
+    todoList = todoList.filter(function(each){
+        return each.id != deleteId;
+    });
+
+   localStorage.setItem("todoList", JSON.stringify(todoList));
+
+    console.log(todoList);
 }
+
+
 
 function createAndAppendTodo(todo){
 
@@ -110,20 +120,32 @@ for (each of todoList){
 
 function onAddTodo(){
     let userVal=userInEl.value ;
+    
      
     if(userVal===""){
         errorMsgEl.textContent="Please provide valid input";
-
+        return;
     }
     else{
-      errorMsgEl.textContent="";
+         errorMsgEl.textContent = "";
+
+
+    let isDuplicate = todoList.some(function(each){
+        return each.title.toLowerCase() === userVal.toLowerCase();
+    });
+
+    if(isDuplicate){
+        errorMsgEl.textContent = "Todo already exists!";
+        return;
+    }
+   
 
       let newTodo={
         id:todoList.length+1,
         title:userVal,
         isChecked:false
       }
-
+  
       todoList.push(newTodo);
       createAndAppendTodo(newTodo);
 
@@ -137,4 +159,10 @@ function onSaveTodoList(){
     let stringifyTodoList=JSON.stringify(todoList);
 
     localStorage.setItem("todoList",stringifyTodoList);
+}
+
+function onDeleteTodoList(){
+    localStorage.removeItem("todoList");
+    todoList = [];
+    rootEl.innerHTML = "";
 }
